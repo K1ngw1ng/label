@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Label Generator</title>
+<style>
+:root {
+  --bg: #f5f7fa;
+  --card: #ffffff;
+  --text: #111;
+  --accent: #2563eb;
+}
+[data-theme="dark"] {
+  --bg: #0f172a;
+  --card: #020617;
+  --text: #e5e7eb;
+  --accent: #38bdf8;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+  margin: 0;
+}
+
+.container {
+  max-width: 480px;
+  margin: 60px auto;
+  background: var(--card);
+  padding: 28px;
+  border-radius: 14px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+}
+
+h1 { text-align: center; }
+
+.dropzone {
+  border: 2px dashed var(--accent);
+  border-radius: 10px;
+  padding: 24px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.dropzone.dragover {
+  background: rgba(37,99,235,0.1);
+}
+
+.preview {
+  margin-top: 20px;
+  border: 1px solid #555;
+  height: 220px;
+  position: relative;
+  background: #ddd;
+}
+
+.preview img {
+  position: absolute;
+  max-width: 80%;
+  max-height: 80%;
+  top: 10%;
+  left: 10%;
+}
+
+button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.toggle {
+  text-align: center;
+  margin-top: 14px;
+  cursor: pointer;
+  font-size: 14px;
+  opacity: 0.8;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+  <h1>Label Generator</h1>
+
+  <div class="dropzone" id="dropzone">
+    Drag & drop labels here or click to upload
+    <input type="file" id="fileInput" name="labels" multiple hidden>
+  </div>
+
+  <div class="preview" id="preview"></div>
+
+  <form id="uploadForm" method="post" action="/generate" enctype="multipart/form-data">
+    <input type="file" id="hiddenFiles" name="labels" multiple hidden>
+    <button type="submit">Generate PDF</button>
+  </form>
+
+  <div class="toggle" onclick="toggleTheme()">Toggle Dark Mode</div>
+</div>
+
+<script>
+const dropzone = document.getElementById("dropzone");
+const fileInput = document.getElementById("fileInput");
+const hiddenFiles = document.getElementById("hiddenFiles");
+const preview = document.getElementById("preview");
+
+dropzone.onclick = () => fileInput.click();
+
+dropzone.addEventListener("dragover", e => {
+  e.preventDefault();
+  dropzone.classList.add("dragover");
+});
+
+dropzone.addEventListener("dragleave", () => {
+  dropzone.classList.remove("dragover");
+});
+
+dropzone.addEventListener("drop", e => {
+  e.preventDefault();
+  dropzone.classList.remove("dragover");
+  handleFiles(e.dataTransfer.files);
+});
+
+fileInput.onchange = () => handleFiles(fileInput.files);
+
+function handleFiles(files) {
+  hiddenFiles.files = files;
+  preview.innerHTML = "";
+  if (!files.length) return;
+
+  const img = document.createElement("img");
+  img.src = URL.createObjectURL(files[0]);
+  preview.appendChild(img);
+}
+
+function toggleTheme() {
+  document.body.dataset.theme =
+    document.body.dataset.theme === "dark" ? "" : "dark";
+}
+</script>
+</body>
+</html>
