@@ -1,0 +1,11 @@
+version: "3.9"
+
+services:
+  label-generator:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./uploads:/app/uploads
+      - ./output:/app/output
+    restart: unless-stopped
