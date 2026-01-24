@@ -1,6 +1,5 @@
 FROM python:3.12-slim
 
-# System deps for Pillow + ReportLab
 RUN apt-get update && apt-get install -y \
     libjpeg62-turbo \
     zlib1g \
@@ -11,6 +10,8 @@ RUN apt-get update && apt-get install -y \
     gcc \
     && rm -rf /var/lib/apt/lists/*
 
+RUN useradd -m -u 1000 appuser
+
 WORKDIR /app
 
 COPY requirements.txt .
@@ -18,11 +19,11 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
 
-# Create runtime dirs
-RUN mkdir -p uploads output
+RUN mkdir -p uploads output \
+    && chown -R appuser:appuser /app
 
-ENV FLASK_ENV=production
-ENV PYTHONUNBUFFERED=1
+USER appuser
 
-EXPOSE 1987
+EXPOSE 8000
+
 CMD ["gunicorn", "-b", "0.0.0.0:8000", "app:app"]
