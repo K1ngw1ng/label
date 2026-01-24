@@ -25,4 +25,4 @@ ENV FLASK_ENV=production
 ENV PYTHONUNBUFFERED=1
 
 EXPOSE 1987
-CMD ["gunicorn", "-b", "0.0.0.0:1987", "app:app"]
+CMD ["gunicorn", "-b", "0.0.0.0:8000", "app:app"]
