@@ -1,0 +1,29 @@
+services:
+  label-generator:
+    image: ghcr.io/k1ngw1ng/label:main
+    container_name: label-generator
+
+    ports:
+      - "8000:8000"
+
+    user: "1000:1000"
+    read_only: true
+    init: true
+
+    tmpfs:
+      - /tmp
+      - /run
+
+    volumes:
+      - uploads:/app/uploads
+      - output:/app/output
+
+    environment:
+      PYTHONUNBUFFERED: "1"
+      FLASK_ENV: production
+
+    restart: unless-stopped
+
+volumes:
+  uploads:
+  output:
