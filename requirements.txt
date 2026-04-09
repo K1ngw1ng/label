@@ -2,3 +2,4 @@ flask
 pillow
 reportlab
 gunicorn
+pdf2image

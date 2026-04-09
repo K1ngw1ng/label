@@ -114,13 +114,16 @@ button:hover {
 
   <div class="dropzone" id="dropzone">
     Drag & drop labels here or click to upload
-    <input type="file" id="fileInput" name="labels" multiple hidden>
+    <input type="file" id="fileInput" name="labels" multiple hidden
+           accept="image/*,.pdf">
+
   </div>
 
   <div class="preview" id="preview"></div>
 
   <form id="uploadForm" method="post" action="/generate" enctype="multipart/form-data">
-    <input type="file" id="hiddenFiles" name="labels" multiple hidden>
+    <input type="file" id="hiddenFiles" name="labels" multiple hidden
+           accept="image/*,.pdf">
     <button type="submit">Generate PDF</button>
   </form>
 
@@ -157,9 +160,18 @@ function handleFiles(files) {
   preview.innerHTML = "";
   if (!files.length) return;
 
-  const img = document.createElement("img");
-  img.src = URL.createObjectURL(files[0]);
-  preview.appendChild(img);
+  const file = files[0];
+  if (file.type === "application/pdf") {
+    const msg = document.createElement("p");
+    msg.style.textAlign = "center";
+    msg.style.marginTop = "80px";
+    msg.textContent = `${files.length} file(s) selected (${file.name}${files.length > 1 ? ", …" : ""})`;
+    preview.appendChild(msg);
+  } else {
+    const img = document.createElement("img");
+    img.src = URL.createObjectURL(file);
+    preview.appendChild(img);
+  }
 }
 
 function toggleTheme() {
