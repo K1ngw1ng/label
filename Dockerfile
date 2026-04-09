@@ -8,6 +8,7 @@ RUN apt-get update && apt-get install -y \
     libopenjp2-7 \
     libtiff6 \
     gcc \
+    poppler-utils \        
     && rm -rf /var/lib/apt/lists/*
 
 RUN useradd -m -u 1000 appuser
